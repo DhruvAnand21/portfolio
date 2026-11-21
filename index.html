@@ -72,6 +72,7 @@
   @media (min-width: 1024px) { .closing__cta .section-head--split > .btn--xl { width: calc(50% - 12px); } }
   .chip--now { border-color: var(--p-accent); color: var(--p-accent); }
   .worlds { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-5); }
+  .worlds .w { display: block; overflow: clip; border-radius: var(--r-md); }
   .worlds img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--r-md); display: block; }
   .stack { display: flex; flex-wrap: wrap; gap: var(--s-5); align-items: center; }
   .facts-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-2); color: var(--muted); }
@@ -80,7 +81,7 @@
   @media (max-width: 639px) {
     .phones { gap: var(--s-3); }
     .worlds { grid-template-columns: minmax(0, 1fr); }
-    .worlds img:nth-child(3) { display: none; }
+    .worlds .w:nth-child(3) { display: none; }
     .os-shot { height: 240px; }
     #orion .panel { --p-h: 330px; }
     #work .frame, #teams .frame { min-height: 260px; }
@@ -91,7 +92,7 @@
   /* scroll motion: the script adds .rv / sets --p; reduced motion leaves everything static and visible */
   .drone { flex: none; width: min(100%, 420px); height: auto; display: block; color: var(--ink); }
   .drone-frame { display: grid; place-items: center; padding: var(--s-5); }
-  .drone .d-arm { stroke: currentColor; stroke-width: 5; stroke-linecap: round; opacity: .5; }
+  .drone .d-arm { stroke-dasharray: 1; stroke: currentColor; stroke-width: 5; stroke-linecap: round; opacity: .5; }
   .drone .d-hub { fill: var(--p-surface); stroke: var(--p-accent); stroke-width: 2; }
   .drone .d-ring { fill: none; stroke: currentColor; stroke-width: 1; stroke-dasharray: 3 5; opacity: .45; }
   .drone .d-prop line { stroke: var(--p-accent); stroke-width: 3; stroke-linecap: round; }
@@ -103,7 +104,6 @@
   @media (prefers-reduced-motion: no-preference) {
     html.rv-on .rv { opacity: .001; transform: translateY(28px); transition: opacity .7s cubic-bezier(.22,1,.36,1), transform .7s cubic-bezier(.22,1,.36,1); transition-delay: calc(var(--i, 0) * 70ms); }
     html.rv-on .rv.is-in { opacity: 1; transform: none; }
-    .worlds img { will-change: transform; }
   }
   @media (prefers-reduced-motion: reduce) { .progress { display: none; } }
 </style>
@@ -138,7 +138,7 @@
 </header>
 
 <main id="top">
-  <section class="hero hero--triptych" data-enter aria-labelledby="hero-h">
+  <section class="hero hero--triptych" data-enter="off" aria-labelledby="hero-h">
     <div class="wrap"><div class="hero-text grid hero__grid">
       <div class="span-3">
         <h1 id="hero-h">iOS apps and an AI OS, by Dhruv</h1>
@@ -185,9 +185,9 @@
       </div>
       <div class="group stack-6">
         <div class="worlds" role="img" aria-label="The forest at golden hour, the tundra at night and the desert at golden hour">
-          <img src="img/ecosync-forest.jpg" alt="" loading="lazy" srcset="img/ecosync-forest-320.jpg 320w, img/ecosync-forest-480.jpg 480w, img/ecosync-forest.jpg 716w" sizes="(max-width: 639px) 342px, 410px" width="716" height="538">
-          <img src="img/ecosync-tundra.jpg" alt="" loading="lazy" srcset="img/ecosync-tundra-320.jpg 320w, img/ecosync-tundra-480.jpg 480w, img/ecosync-tundra.jpg 716w" sizes="(max-width: 639px) 342px, 410px" width="716" height="538">
-          <img src="img/ecosync-desert.jpg" alt="" loading="lazy" srcset="img/ecosync-desert-320.jpg 320w, img/ecosync-desert-480.jpg 480w, img/ecosync-desert.jpg 716w" sizes="(max-width: 639px) 342px, 410px" width="716" height="538">
+          <span class="w"><img src="img/ecosync-forest.jpg" alt="" loading="lazy" srcset="img/ecosync-forest-320.jpg 320w, img/ecosync-forest-480.jpg 480w, img/ecosync-forest.jpg 716w" sizes="(max-width: 639px) 342px, 410px" width="716" height="538"></span>
+          <span class="w"><img src="img/ecosync-tundra.jpg" alt="" loading="lazy" srcset="img/ecosync-tundra-320.jpg 320w, img/ecosync-tundra-480.jpg 480w, img/ecosync-tundra.jpg 716w" sizes="(max-width: 639px) 342px, 410px" width="716" height="538"></span>
+          <span class="w"><img src="img/ecosync-desert.jpg" alt="" loading="lazy" srcset="img/ecosync-desert-320.jpg 320w, img/ecosync-desert-480.jpg 480w, img/ecosync-desert.jpg 716w" sizes="(max-width: 639px) 342px, 410px" width="716" height="538"></span>
         </div>
         <div class="grid grid--top">
           <p class="span-6 t-lead">Every world renders in <span data-count="32">32</span> draw calls or fewer, on a budget of 100.</p>
@@ -279,7 +279,7 @@
               <li>800 KV motors, 4S 5000 mAh battery, 10-inch props; target 1.3 to 1.5 kg, about $150 mostly in used parts</li>
             </ul>
           </div>
-          <div class="frame span-6 start-7 drone-frame"><svg class="drone" viewBox="70 10 340 340" role="img" aria-label="Top view of the drone: four motors with 10-inch props. The gap between neighbouring prop tips is 64.2 millimetres, predicted by hand and matched in Onshape." data-drone><line class="d-arm" x1="240" y1="180" x2="152.4" y2="92.4"/><line class="d-arm" x1="240" y1="180" x2="327.6" y2="92.4"/><line class="d-arm" x1="240" y1="180" x2="152.4" y2="267.6"/><line class="d-arm" x1="240" y1="180" x2="327.6" y2="267.6"/><rect class="d-hub" x="216" y="156" width="48" height="48" rx="10"/><circle class="d-ring" cx="152.4" cy="92.4" r="69.9"/><g class="d-prop" data-cx="152.4" data-cy="92.4"><line x1="82.5" y1="92.4" x2="222.3" y2="92.4"/></g><circle class="d-motor" cx="152.4" cy="92.4" r="7"/><circle class="d-ring" cx="327.6" cy="92.4" r="69.9"/><g class="d-prop" data-cx="327.6" data-cy="92.4"><line x1="257.70000000000005" y1="92.4" x2="397.5" y2="92.4"/></g><circle class="d-motor" cx="327.6" cy="92.4" r="7"/><circle class="d-ring" cx="152.4" cy="267.6" r="69.9"/><g class="d-prop" data-cx="152.4" data-cy="267.6"><line x1="82.5" y1="267.6" x2="222.3" y2="267.6"/></g><circle class="d-motor" cx="152.4" cy="267.6" r="7"/><circle class="d-ring" cx="327.6" cy="267.6" r="69.9"/><g class="d-prop" data-cx="327.6" data-cy="267.6"><line x1="257.70000000000005" y1="267.6" x2="397.5" y2="267.6"/></g><circle class="d-motor" cx="327.6" cy="267.6" r="7"/><g class="d-dim"><path class="d-dimline" pathLength="1" d="M222.3 92.4H257.7"/><path class="d-dimline" pathLength="1" d="M222.3 84v16M257.7 84v16"/><path class="d-dimline" pathLength="1" d="M240 92.4V48"/></g><text class="d-label" x="240" y="38" text-anchor="middle">64.2 mm</text></svg></div>
+          <div class="frame span-6 start-7 drone-frame"><svg class="drone" viewBox="70 10 340 340" role="img" aria-label="Top view of the drone: four motors with 10-inch props. The gap between neighbouring prop tips is 64.2 millimetres, predicted by hand and matched in Onshape." data-drone><line class="d-arm" pathLength="1" x1="240" y1="180" x2="152.4" y2="92.4"/><line class="d-arm" pathLength="1" x1="240" y1="180" x2="327.6" y2="92.4"/><line class="d-arm" pathLength="1" x1="240" y1="180" x2="152.4" y2="267.6"/><line class="d-arm" pathLength="1" x1="240" y1="180" x2="327.6" y2="267.6"/><rect class="d-hub" x="216" y="156" width="48" height="48" rx="10"/><circle class="d-ring" cx="152.4" cy="92.4" r="69.9"/><g class="d-prop" data-cx="152.4" data-cy="92.4"><line x1="82.5" y1="92.4" x2="222.3" y2="92.4"/></g><circle class="d-motor" cx="152.4" cy="92.4" r="7"/><circle class="d-ring" cx="327.6" cy="92.4" r="69.9"/><g class="d-prop" data-cx="327.6" data-cy="92.4"><line x1="257.70000000000005" y1="92.4" x2="397.5" y2="92.4"/></g><circle class="d-motor" cx="327.6" cy="92.4" r="7"/><circle class="d-ring" cx="152.4" cy="267.6" r="69.9"/><g class="d-prop" data-cx="152.4" data-cy="267.6"><line x1="82.5" y1="267.6" x2="222.3" y2="267.6"/></g><circle class="d-motor" cx="152.4" cy="267.6" r="7"/><circle class="d-ring" cx="327.6" cy="267.6" r="69.9"/><g class="d-prop" data-cx="327.6" data-cy="267.6"><line x1="257.70000000000005" y1="267.6" x2="397.5" y2="267.6"/></g><circle class="d-motor" cx="327.6" cy="267.6" r="7"/><g class="d-dim"><path class="d-dimline" pathLength="1" d="M222.3 92.4H257.7"/><path class="d-dimline" pathLength="1" d="M222.3 84v16M257.7 84v16"/><path class="d-dimline" pathLength="1" d="M240 92.4V48"/></g><text class="d-label" x="240" y="38" text-anchor="middle">64.2 mm</text></svg></div>
         </div>
       </div>
       <div class="group">
@@ -382,6 +382,9 @@
 <script type="module" src="assets/layout/layout.js"></script>
 <script type="module" src="assets/diagrams/mount.js"></script>
 <div class="progress" aria-hidden="true"></div>
-<script src="assets/scroll-motion.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="assets/scroll-motion.js"></script>
+<script src="assets/gsap-motion.js"></script>
 </body>
 </html>
