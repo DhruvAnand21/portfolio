@@ -64,6 +64,7 @@
   .tools { display: flex; gap: var(--s-5); align-items: center; justify-content: center; height: 100%; }
   #work .frame { min-height: 600px; display: grid; }
   #next .panel { --p-h: 600px; }
+  #teams .frame { min-height: 600px; display: grid; }
   /* the timeline sits on the lit (light) ground inside its panel: its labels take the dark ink there */
   #teams .panel .dg { --ink: var(--p-inv-ink); --muted: var(--p-inv-ink); }
   .chip { display: inline-flex; align-items: center; height: 28px; padding-inline: var(--s-3); border-radius: 99px; border: 1px solid var(--line); font-size: var(--t-small); color: var(--ink); white-space: nowrap; }
@@ -82,9 +83,29 @@
     .worlds img:nth-child(3) { display: none; }
     .os-shot { height: 240px; }
     #orion .panel { --p-h: 330px; }
-    #work .frame { min-height: 260px; }
+    #work .frame, #teams .frame { min-height: 260px; }
+    #hardware .drone-frame { padding: var(--s-2); }
+    #hardware .drone { max-width: 190px; }
     #next .panel { --p-h: 240px; }
   }
+  /* scroll motion: the script adds .rv / sets --p; reduced motion leaves everything static and visible */
+  .drone { flex: none; width: min(100%, 420px); height: auto; display: block; color: var(--ink); }
+  .drone-frame { display: grid; place-items: center; padding: var(--s-5); }
+  .drone .d-arm { stroke: currentColor; stroke-width: 5; stroke-linecap: round; opacity: .5; }
+  .drone .d-hub { fill: var(--p-surface); stroke: var(--p-accent); stroke-width: 2; }
+  .drone .d-ring { fill: none; stroke: currentColor; stroke-width: 1; stroke-dasharray: 3 5; opacity: .45; }
+  .drone .d-prop line { stroke: var(--p-accent); stroke-width: 3; stroke-linecap: round; }
+  .drone .d-motor { fill: var(--p-accent); }
+  .drone .d-dimline { fill: none; stroke: var(--p-accent); stroke-width: 1.5; stroke-dasharray: 1; stroke-dashoffset: 0; }
+  .drone .d-label { fill: var(--p-accent); font: 500 14px var(--font-mono); }
+  [data-count] { font-variant-numeric: tabular-nums; }
+  .progress { position: fixed; inset: 0 0 auto 0; height: 2px; z-index: 60; background: var(--p-accent); transform-origin: 0 50%; transform: scaleX(var(--p, 0)); pointer-events: none; }
+  @media (prefers-reduced-motion: no-preference) {
+    html.rv-on .rv { opacity: .001; transform: translateY(28px); transition: opacity .7s cubic-bezier(.22,1,.36,1), transform .7s cubic-bezier(.22,1,.36,1); transition-delay: calc(var(--i, 0) * 70ms); }
+    html.rv-on .rv.is-in { opacity: 1; transform: none; }
+    .worlds img { will-change: transform; }
+  }
+  @media (prefers-reduced-motion: reduce) { .progress { display: none; } }
 </style>
 </head>
 <body>
@@ -103,6 +124,7 @@
       <div class="nav__item"><a class="nav__link" href="#ecosync">EcoSync</a></div>
       <div class="nav__item"><a class="nav__link" href="#orion">ORION</a></div>
       <div class="nav__item"><a class="nav__link" href="#work">Work</a></div>
+      <div class="nav__item"><a class="nav__link" href="#hardware">Hardware</a></div>
       <div class="nav__item"><a class="nav__link" href="#teams">Teams</a></div>
       <div class="nav__item"><a class="nav__link" href="#next">Next</a></div>
     </nav>
@@ -120,7 +142,7 @@
     <div class="wrap"><div class="hero-text grid hero__grid">
       <div class="span-3">
         <h1 id="hero-h">iOS apps and an AI OS, by Dhruv</h1>
-        <p class="hero__lead">I'm a student who builds things. EcoSync grows a 3D world while you focus, with 11 animal species across 3 biomes.</p>
+        <p class="hero__lead">I'm a student who builds things. EcoSync grows a 3D world while you focus, with <span data-count="11">11</span> animal species across 3 biomes.</p>
       </div>
       <div class="ly-collage span-6 start-4" role="img" aria-label="EcoSync on an iPhone: the home screen, a running focus session and the stats screen, beside its forest, tundra and desert worlds">
         <div class="ly-collage__set is-on">
@@ -150,7 +172,7 @@
             <h2 id="ecosync-h">EcoSync, an iOS focus app. <span class="muted">Focus sessions grow a living world.</span></h2>
             <p class="t-lead">Pick an activity, start the timer, and a floating island fills with trees, weather and wildlife.</p>
             <ul class="facts-list">
-              <li>Started in August 2026, 153 commits since</li>
+              <li>Started in August 2026, <span data-count="153">153</span> commits since</li>
               <li>In progress, aiming for the App Store</li>
             </ul>
           </div>
@@ -168,7 +190,7 @@
           <img src="img/ecosync-desert.jpg" alt="" loading="lazy" srcset="img/ecosync-desert-320.jpg 320w, img/ecosync-desert-480.jpg 480w, img/ecosync-desert.jpg 716w" sizes="(max-width: 639px) 342px, 410px" width="716" height="538">
         </div>
         <div class="grid grid--top">
-          <p class="span-6 t-lead">Every world renders in 32 draw calls or fewer, on a budget of 100.</p>
+          <p class="span-6 t-lead">Every world renders in <span data-count="32">32</span> draw calls or fewer, on a budget of 100.</p>
           <div class="span-6 start-7 stack-4">
             <p>I design it, test every build on my iPhone, and run a small team of AI coding agents that write and check the code.</p>
             <div class="stack">
@@ -243,24 +265,55 @@
     </div>
   </section>
 
-  <section class="section" id="teams" aria-labelledby="teams-h">
+  <section class="section g2" id="hardware" aria-labelledby="hardware-h">
     <div class="wrap">
-      <div class="grid grid--top">
-        <div class="span-6 stack-5">
-          <h2 id="teams-h">Teams, clubs and wins</h2>
-          <ul class="rows">
-            <li><span class="rows__name">TSA chapter Vice President</span><p>I help run meetings and events, and ran for TSA State Officer.</p></li>
-            <li><span class="rows__name">Robotics technician</span><p>Building and fixing robots on my high-school team; went to the Indiana Robotics Invitational in July 2026.</p></li>
-            <li><span class="rows__name">Science Olympiad founder</span><p>Started a middle-school club: up to two teams of 15 across 23 events.</p></li>
-            <li><span class="rows__name">Taekwondo</span><p>District and State Sparring Champion, five-plus years in.</p></li>
-            <li><span class="rows__name">Earth Club</span><p>Clearing invasive bush honeysuckle.</p></li>
-          </ul>
+      <div class="group">
+        <div class="grid grid--top">
+          <div class="span-6 stack-5">
+            <h2 id="hardware-h">Hardware. <span class="muted">A drone, a plane and robots.</span></h2>
+            <p class="t-lead">My Earth Club drone is designed to spot trash in a local creek and collect water samples. Still in design: not built or flown yet.</p>
+            <ul class="facts-list">
+              <li>About 450 mm quadcopter: carbon-fibre tube arms, with the hub, mounts and landing gear 3D-printed in PETG</li>
+              <li>ArduPilot on a Pixhawk 6C or Matek H743, with a Raspberry Pi 4 running a fine-tuned YOLOv8 model to spot trash</li>
+              <li>A winch lowers a sample bottle, and a servo closes the lid above the waterline</li>
+              <li>800 KV motors, 4S 5000 mAh battery, 10-inch props; target 1.3 to 1.5 kg, about $150 mostly in used parts</li>
+            </ul>
+          </div>
+          <div class="frame span-6 start-7 drone-frame"><svg class="drone" viewBox="70 10 340 340" role="img" aria-label="Top view of the drone: four motors with 10-inch props. The gap between neighbouring prop tips is 64.2 millimetres, predicted by hand and matched in Onshape." data-drone><line class="d-arm" x1="240" y1="180" x2="152.4" y2="92.4"/><line class="d-arm" x1="240" y1="180" x2="327.6" y2="92.4"/><line class="d-arm" x1="240" y1="180" x2="152.4" y2="267.6"/><line class="d-arm" x1="240" y1="180" x2="327.6" y2="267.6"/><rect class="d-hub" x="216" y="156" width="48" height="48" rx="10"/><circle class="d-ring" cx="152.4" cy="92.4" r="69.9"/><g class="d-prop" data-cx="152.4" data-cy="92.4"><line x1="82.5" y1="92.4" x2="222.3" y2="92.4"/></g><circle class="d-motor" cx="152.4" cy="92.4" r="7"/><circle class="d-ring" cx="327.6" cy="92.4" r="69.9"/><g class="d-prop" data-cx="327.6" data-cy="92.4"><line x1="257.70000000000005" y1="92.4" x2="397.5" y2="92.4"/></g><circle class="d-motor" cx="327.6" cy="92.4" r="7"/><circle class="d-ring" cx="152.4" cy="267.6" r="69.9"/><g class="d-prop" data-cx="152.4" data-cy="267.6"><line x1="82.5" y1="267.6" x2="222.3" y2="267.6"/></g><circle class="d-motor" cx="152.4" cy="267.6" r="7"/><circle class="d-ring" cx="327.6" cy="267.6" r="69.9"/><g class="d-prop" data-cx="327.6" data-cy="267.6"><line x1="257.70000000000005" y1="267.6" x2="397.5" y2="267.6"/></g><circle class="d-motor" cx="327.6" cy="267.6" r="7"/><g class="d-dim"><path class="d-dimline" pathLength="1" d="M222.3 92.4H257.7"/><path class="d-dimline" pathLength="1" d="M222.3 84v16M257.7 84v16"/><path class="d-dimline" pathLength="1" d="M240 92.4V48"/></g><text class="d-label" x="240" y="38" text-anchor="middle">64.2 mm</text></svg></div>
         </div>
+      </div>
+      <div class="group">
+        <div class="grid grid--top">
+          <article class="card card--open span-6">
+            <h3>Checking my own maths</h3>
+            <p>By hand I predicted 64.2 mm between prop tips (318.2 minus 254). Onshape measured 64.2 mm. They match.</p>
+            <p>The arm test is a prediction, not a measurement. By hand, printed PETG arms come out near 28 Hz (too floppy) and a 16 mm carbon tube near 100 Hz, close to the expected hover vibration (95 to 105 Hz). So: carbon arms, printed hub, tube size after a tap test.</p>
+          </article>
         <article class="card card--open span-6 start-7">
           <h3>Got a rubber-band plane to climb</h3>
           <p>My TSA Flight Endurance plane wouldn't climb. Three fixes later it took off and stayed up longer.</p>
           <div class="panel"><div class="dg" data-diagram><script type="application/json">{"layout": "timeline", "alt": "The plane would not climb; a stiffer motor stick, wing shims and a touch of upthrust on the prop shaft, then it took off.", "orient": "h", "steps": [{"label": "No climb", "sub": "The start", "icon": "ui:plane"}, {"label": "Stiffer stick", "sub": "Fix 1", "icon": "ui:ruler"}, {"label": "Wing shims", "sub": "Fix 2", "icon": "ui:triangle-right"}, {"label": "Upthrust", "sub": "Fix 3", "icon": "ui:fan"}, {"label": "Took off", "sub": "Flew longer", "icon": "ui:plane-takeoff"}]}</script></div></div>
         </article>
+        </div>
+        <ul class="rows">
+          <li><span class="rows__name">Robotics technician</span><p>Building and fixing robots on my high-school team; went to the Indiana Robotics Invitational in July 2026.</p></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="teams" aria-labelledby="teams-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <h2 class="span-6" id="teams-h">Teams, clubs and wins</h2>
+        <div class="frame span-6 start-7">
+          <ul class="rows">
+            <li><span class="rows__name">TSA chapter Vice President</span><p>I help run meetings and events, and ran for TSA State Officer.</p></li>
+            <li><span class="rows__name">Science Olympiad founder</span><p>Started a middle-school club: up to two teams of 15 across 23 events.</p></li>
+            <li><span class="rows__name">Taekwondo</span><p>District and State Sparring Champion, five-plus years in.</p></li>
+            <li><span class="rows__name">Earth Club</span><p>Clearing invasive bush honeysuckle.</p></li>
+          </ul>
+        </div>
       </div>
     </div>
   </section>
@@ -313,7 +366,7 @@
           <p class="footer__lede">Student builder of iOS apps and an AI operating system.</p>
         </div>
         <div class="span-2 footer__col"><h3>Projects</h3><ul><li><a href="#ecosync">EcoSync</a></li><li><a href="#orion">ORION</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>More</h3><ul><li><a href="#work">Work</a></li><li><a href="#teams">Teams</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>More</h3><ul><li><a href="#work">Work</a></li><li><a href="#hardware">Hardware</a></li><li><a href="#teams">Teams</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Ahead</h3><ul><li><a href="#next">Next</a></li><li><a href="#top">Top</a></li></ul></div>
       </div>
       <div class="footer__legal">
@@ -328,5 +381,7 @@
 <script type="module" src="assets/motion/motion.js"></script>
 <script type="module" src="assets/layout/layout.js"></script>
 <script type="module" src="assets/diagrams/mount.js"></script>
+<div class="progress" aria-hidden="true"></div>
+<script src="assets/scroll-motion.js" defer></script>
 </body>
 </html>
